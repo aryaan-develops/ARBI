@@ -3,14 +3,17 @@ import HeroCanvas3D from "./HeroCanvas3D";
 import { ArrowRight, Terminal, Sparkles } from "lucide-react";
 
 interface HeroProps {
-  isTechMode: boolean;
+  currentDimension: "doodle" | "tech" | "verse";
+  isGlitching: boolean;
 }
 
-export default function Hero({ isTechMode }: HeroProps) {
+export default function Hero({ currentDimension, isGlitching }: HeroProps) {
+  const isDoodle = currentDimension === "doodle";
+
   return (
     <section className={styles.heroSection}>
       {/* 3D WebGL background */}
-      <HeroCanvas3D isTechMode={isTechMode} />
+      <HeroCanvas3D currentDimension={currentDimension} isGlitching={isGlitching} />
 
       {/* Cyber Grid Lines overlay for modern digital texture */}
       <div className={styles.gridOverlay}></div>
@@ -25,14 +28,23 @@ export default function Hero({ isTechMode }: HeroProps) {
           {/* Cyber Active System Badge */}
           <div className={styles.badge}>
             <span className={styles.badgeDot}></span>
-            <Sparkles size={12} style={{ color: "var(--color-cyan)" }} />
+            <Sparkles 
+              size={12} 
+              style={{ 
+                color: isDoodle ? "#18181b" : "var(--color-cyan)", 
+                transition: "color 0.8s ease" 
+              }} 
+            />
             <span>BI & 3D Web Architecture v2.4</span>
           </div>
 
           {/* High-Impact Headline */}
           <h1 className={styles.headline}>
-            Transforming Complex Data <br />
-            Into <span className={styles.headlineGradient}>Digital Dominance</span>
+            <span className={styles.word} style={{ "--word-index": 0 } as React.CSSProperties}>Transforming</span>{" "}
+            <span className={styles.word} style={{ "--word-index": 1 } as React.CSSProperties}>Complex</span>{" "}
+            <span className={styles.word} style={{ "--word-index": 2 } as React.CSSProperties}>Data</span> <br />
+            <span className={styles.word} style={{ "--word-index": 3 } as React.CSSProperties}>Into</span>{" "}
+            <span className={`${styles.word} ${styles.headlineGradient}`} style={{ "--word-index": 4 } as React.CSSProperties}>Digital Dominance</span>
           </h1>
 
           {/* Premium Subheadline */}
@@ -47,7 +59,13 @@ export default function Hero({ isTechMode }: HeroProps) {
               <ArrowRight size={16} />
             </a>
             <a href="#services" className="btn btn-secondary">
-              <Terminal size={16} style={{ color: "var(--color-cyan)" }} />
+              <Terminal 
+                size={16} 
+                style={{ 
+                  color: isDoodle ? "#18181b" : "var(--color-cyan)", 
+                  transition: "color 0.8s ease" 
+                }} 
+              />
               Explore Structure
             </a>
           </div>

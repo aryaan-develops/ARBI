@@ -336,3 +336,105 @@
 :global(.modeDoodle) .terminalCursor {
   background-color: #18181b !important;
 }
+
+/* --- SPIDER-VERSE SCOPED OVERRIDES --- */
+:global(.modeVerse) .contactSection {
+  background-color: #0f0c1b !important;
+  border-top: 3px solid #000000 !important;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.4) 15%, transparent 16%) !important;
+  background-size: 8px 8px !important;
+}
+
+:global(.modeVerse) .formCard {
+  background: #1e1b4b !important;
+  border: 3px solid #000000 !important;
+  box-shadow: 8px 8px 0px #000000 !important;
+  border-radius: 8px !important;
+  backdrop-filter: none !important;
+  transform: rotate(-0.5deg);
+}
+
+:global(.modeVerse) .formCard::before {
+  display: none !important;
+}
+
+:global(.modeVerse) .label {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+:global(.modeVerse) .input,
+:global(.modeVerse) .textarea {
+  background: #18122b !important;
+  border: 3px solid #000000 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  font-weight: bold !important;
+}
+
+:global(.modeVerse) .input::placeholder,
+:global(.modeVerse) .textarea::placeholder {
+  color: #a78bfa !important;
+}
+
+:global(.modeVerse) .input:focus,
+:global(.modeVerse) .textarea:focus {
+  background: #22123b !important;
+  box-shadow: 4px 4px 0px #000000 !important;
+  border-color: #ec4899 !important; /* hot pink focus! */
+}
+
+:global(.modeVerse) .chip {
+  background: #1e1b4b !important;
+  border: 2.5px solid #000000 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  font-weight: 800 !important;
+  box-shadow: 2px 2px 0px #000000 !important;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+:global(.modeVerse) .chip:hover {
+  border-color: #000000 !important;
+  background: #ec4899 !important; /* Magenta on hover */
+  transform: scale(1.05);
+}
+
+:global(.modeVerse) .chipActive {
+  background: #facc15 !important; /* Comic yellow active */
+  border-color: #000000 !important;
+  color: #000000 !important;
+  box-shadow: 2px 2px 0px #000000 !important;
+}
+
+:global(.modeVerse) .terminalSuccess {
+  background: #18122b !important;
+  border: 3px solid #000000 !important;
+  color: #facc15 !important;
+  box-shadow: 6px 6px 0px #000000 !important;
+  border-radius: 8px !important;
+}
+
+:global(.modeVerse) .terminalHeader {
+  border-bottom: 3px solid #000000 !important;
+  background: #1e1b4b !important;
+  color: #ffffff !important;
+}
+
+:global(.modeVerse) .terminalTitle {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+}
+
+:global(.modeVerse) .terminalLine {
+  color: #ffffff !important;
+}
+
+:global(.modeVerse) .terminalPrefix {
+  color: #ec4899 !important;
+}
+
+:global(.modeVerse) .terminalCursor {
+  background-color: #facc15 !important;
+}
+

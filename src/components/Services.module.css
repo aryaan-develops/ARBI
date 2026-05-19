@@ -351,3 +351,107 @@
 :global(.modeDoodle) .chartStats {
   border-bottom: 1.5px solid #18181b !important;
 }
+
+/* --- SPIDER-VERSE SCOPED OVERRIDES --- */
+:global(.modeVerse) .servicesSection {
+  border-top: 3px solid #000000 !important;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.4) 15%, transparent 16%) !important;
+  background-size: 8px 8px !important;
+  background-color: #0f0c1b !important;
+}
+
+:global(.modeVerse) .card {
+  background: #1e1b4b !important;
+  border: 3px solid #000000 !important;
+  box-shadow: 8px 8px 0px #000000 !important;
+  border-radius: 8px !important;
+  transform: rotate(-0.8deg);
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+:global(.modeVerse) .card:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+:global(.modeVerse) .card:hover {
+  transform: scale(1.03) rotate(0deg) !important;
+  background: #311042 !important; /* rich cyberpunk web purple on hover */
+  box-shadow: 12px 12px 0px #000000 !important;
+}
+
+:global(.modeVerse) .cardIcon {
+  background: #facc15 !important;
+  border: 3px solid #000000 !important;
+  color: #000000 !important;
+  box-shadow: 3px 3px 0px #000000 !important;
+  border-radius: 6px !important;
+}
+
+:global(.modeVerse) .cardIcon svg {
+  color: #000000 !important;
+}
+
+:global(.modeVerse) .card:hover .cardIcon {
+  background: #ec4899 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.6) !important;
+}
+
+:global(.modeVerse) .card:hover .cardIcon svg {
+  color: #ffffff !important;
+}
+
+:global(.modeVerse) .visualContainer {
+  background: #0f0c1b !important;
+  border: 3px solid #000000 !important;
+  box-shadow: 5px 5px 0px #000000 !important;
+  border-radius: 6px !important;
+}
+
+:global(.modeVerse) .progressTrack {
+  background: #18122b !important;
+  border: 2px solid #000000 !important;
+  border-radius: 4px !important;
+  height: 8px !important;
+}
+
+:global(.modeVerse) .progressBar {
+  background: linear-gradient(90deg, #ec4899, #22d3ee) !important;
+  border-radius: 0px !important;
+}
+
+:global(.modeVerse) .chartStats {
+  border-bottom: 2px solid #000000 !important;
+}
+
+:global(.modeVerse) .chartValue {
+  color: #facc15 !important;
+  font-weight: 900 !important;
+}
+
+:global(.modeVerse) .chartLabel {
+  color: #a78bfa !important;
+  font-weight: 700 !important;
+}
+
+:global(.modeVerse) .metricTitle {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+:global(.modeVerse) .metricNum {
+  color: #ec4899 !important;
+  font-weight: 900 !important;
+}
+
+:global(.modeVerse) .interactionHint {
+  background: #facc15 !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  font-weight: 900 !important;
+  padding: 0.25rem 0.5rem !important;
+  border-radius: 4px !important;
+  bottom: 0.6rem !important;
+  box-shadow: 2px 2px 0px #000000 !important;
+}
+

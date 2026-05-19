@@ -105,75 +105,34 @@
   gap: 1.5rem;
 }
 
-/* Metamorphosis Slide Switch Styles */
-.toggleWrapper {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.toggleLabel {
-  font-family: var(--font-outfit), sans-serif;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  transition: var(--transition-smooth);
-}
-
-.toggleLabelTech {
-  font-family: var(--font-outfit), sans-serif;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  transition: var(--transition-smooth);
-}
-
-.toggleLabelTechActive {
-  font-family: var(--font-outfit), sans-serif;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--color-cyan);
-  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.4));
-  transition: var(--transition-smooth);
-}
-
-.toggleSwitch {
-  width: 48px;
-  height: 22px;
+/* Dimension Cycling Button Styles */
+.dimensionButton {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  position: relative;
+  border-radius: var(--sketch-border-radius);
+  padding: 0.6rem 1.2rem;
   cursor: pointer;
-  outline: none;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  padding: 0;
-  display: flex;
+  color: var(--color-cyan);
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  outline: none;
 }
 
-.toggleSwitchKnob {
-  width: 14px;
-  height: 14px;
-  background: var(--text-secondary);
-  border-radius: 50%;
-  position: absolute;
-  left: 3px;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.dimensionButtonText {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.toggleSwitchActive {
-  background: rgba(56, 189, 248, 0.12) !important;
-  border-color: var(--color-cyan) !important;
-}
-
-.toggleSwitchActive .toggleSwitchKnob {
-  background: var(--color-cyan) !important;
-  left: 29px;
-  box-shadow: 0 0 10px var(--color-cyan);
+.dimensionButton:hover {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+  color: var(--text-primary);
 }
 
 .mobileToggleWrapper {
@@ -259,17 +218,81 @@
   background: #18181b !important;
 }
 
-:global(.modeDoodle) .toggleSwitch {
+:global(.modeDoodle) .dimensionButton {
   border: 2px solid #18181b !important;
   background: #ffffff !important;
+  box-shadow: 3px 3px 0px #18181b !important;
+  color: #18181b !important;
+  border-radius: 4px !important;
 }
 
-:global(.modeDoodle) .toggleSwitchKnob {
+:global(.modeDoodle) .dimensionButton:hover {
   background: #18181b !important;
+  color: #ffffff !important;
+  transform: translate(2px, 2px) !important;
+  box-shadow: none !important;
 }
 
 :global(.modeDoodle) .mobileMenu {
   background: rgba(245, 245, 247, 0.98) !important;
+}
+
+/* --- VERSE SCOPED OVERRIDES --- */
+:global(.modeVerse) .header {
+  background: rgba(24, 18, 43, 0.8) !important;
+  border-bottom: 3px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+:global(.modeVerse) .scrolled {
+  background: rgba(24, 18, 43, 0.95) !important;
+  border-bottom: 3.5px solid #000000 !important;
+}
+
+:global(.modeVerse) .logoText {
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 2px 2px 0px #ec4899 !important;
+}
+
+:global(.modeVerse) .logoDot {
+  background-color: #facc15 !important;
+  box-shadow: none !important;
+}
+
+:global(.modeVerse) .navLink {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+:global(.modeVerse) .navLink:hover {
+  color: #facc15 !important;
+}
+
+:global(.modeVerse) .navLink::after {
+  background: #ec4899 !important;
+  height: 3px !important;
+}
+
+:global(.modeVerse) .dimensionButton {
+  border: 3px solid #000000 !important;
+  background: #ec4899 !important;
+  box-shadow: 3px 3px 0px #000000 !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+}
+
+:global(.modeVerse) .dimensionButton:hover {
+  background: #facc15 !important;
+  color: #000000 !important;
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px #000000 !important;
+}
+
+:global(.modeVerse) .mobileMenu {
+  background: rgba(24, 18, 43, 0.98) !important;
 }
 
 @media (max-width: 1024px) {

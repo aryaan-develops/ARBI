@@ -263,3 +263,86 @@
 :global(.modeDoodle) .bottomLink:hover {
   color: #18181b !important;
 }
+
+/* --- SPIDER-VERSE SCOPED OVERRIDES --- */
+:global(.modeVerse) .footer {
+  background-color: #0f0c1b !important;
+  border-top: 3px solid #000000 !important;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.4) 15%, transparent 16%) !important;
+  background-size: 8px 8px !important;
+}
+
+:global(.modeVerse) .logoText {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  font-family: var(--font-outfit), sans-serif !important;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 1px #000000 !important;
+  text-shadow: 2px 2px 0px #ec4899 !important;
+}
+
+:global(.modeVerse) .logoDot {
+  background-color: #facc15 !important;
+  box-shadow: 0 0 8px #facc15 !important;
+}
+
+:global(.modeVerse) .brandDesc {
+  color: #ffffff !important;
+}
+
+:global(.modeVerse) .telemetryPanel {
+  background: #18122b !important;
+  border: 3px solid #000000 !important;
+  box-shadow: 5px 5px 0px #000000 !important;
+  border-radius: 6px !important;
+  color: #ffffff !important;
+}
+
+:global(.modeVerse) .telemetryHeader {
+  border-bottom: 3px solid #000000 !important;
+  color: #a78bfa !important;
+  font-weight: 800 !important;
+}
+
+:global(.modeVerse) .telemetryLine {
+  color: #facc15 !important; /* comic yellow logs */
+}
+
+:global(.modeVerse) .telemetryErr {
+  color: #ec4899 !important; /* neon pink log highlights */
+}
+
+:global(.modeVerse) .groupTitle {
+  color: #facc15 !important;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 1px #000000 !important;
+  text-shadow: 2px 2px 0px #000000 !important;
+}
+
+:global(.modeVerse) .link {
+  color: #ffffff !important;
+}
+
+:global(.modeVerse) .link:hover {
+  color: #ec4899 !important;
+  padding-left: 6px !important;
+}
+
+:global(.modeVerse) .bottomBar {
+  border-top: 3px solid #000000 !important;
+}
+
+:global(.modeVerse) .copyright {
+  color: #a78bfa !important;
+}
+
+:global(.modeVerse) .bottomLink {
+  color: #ffffff !important;
+}
+
+:global(.modeVerse) .bottomLink:hover {
+  color: #ec4899 !important;
+}
+

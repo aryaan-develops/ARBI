@@ -6,102 +6,108 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import DimensionalAnomalies from "@/components/DimensionalAnomalies";
 
 export default function Home() {
-  const [isTechMode, setIsTechMode] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [triggerScan, setTriggerScan] = useState(false);
+  const [currentDimension, setCurrentDimension] = useState<"doodle" | "tech" | "verse">("doodle");
+  const [isGlitching, setIsGlitching] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const hasInteractedRef = useRef(false);
 
-  // 10-Second Compile Ticker
+  // 30-Second Dimensional Cycle Timer (Silent, no loading bar)
   useEffect(() => {
-    // Start automated progress compilation ticker
     timerRef.current = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          if (timerRef.current) clearInterval(timerRef.current);
-          
-          // Trigger the metamorphosis scan beam if not already tech mode
-          if (!isTechMode && !hasInteractedRef.current) {
-            triggerMetamorphosis(true);
-          }
-          return 100;
-        }
-        return prev + 1; // 1% every 100ms = 100% in 10 seconds
-      });
-    }, 100);
+      triggerDimensionShift();
+    }, 30000); // Cycle every 30 seconds
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isTechMode]);
+  }, []);
 
-  // Metamorphosis laser sweep and theme flip trigger
-  const triggerMetamorphosis = (targetState: boolean) => {
-    setTriggerScan(true);
-    // Align theme flip with the scan beam sweeping the middle of the viewport (approx 400ms)
+  const triggerDimensionShift = (targetDimension?: "doodle" | "tech" | "verse") => {
+    setIsGlitching(true);
+    setShowOverlay(true);
+
+    // Swap theme class at 450ms (in the middle of the shake & chromatic peak)
     setTimeout(() => {
-      setIsTechMode(targetState);
-      if (targetState) {
-        setProgress(100);
-      } else {
-        setProgress(0);
-      }
+      setCurrentDimension((prev) => {
+        if (targetDimension) return targetDimension;
+        if (prev === "doodle") return "tech";
+        if (prev === "tech") return "verse";
+        return "doodle";
+      });
     }, 450);
 
-    // Turn off scan beam overlay once animation finishes (1s)
+    // End the glitch burst at 1200ms
     setTimeout(() => {
-      setTriggerScan(false);
-    }, 1000);
+      setIsGlitching(false);
+      setShowOverlay(false);
+    }, 1200);
   };
 
-  // Manual Toggle override
-  const handleToggle = () => {
-    hasInteractedRef.current = true;
-    if (timerRef.current) clearInterval(timerRef.current);
-    triggerMetamorphosis(!isTechMode);
+  const handleManualOverride = () => {
+    // Reset timer on manual shift
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = setInterval(() => {
+        triggerDimensionShift();
+      }, 30000);
+    }
+    triggerDimensionShift();
   };
+
+  // Convert theme name to className wrapper
+  const dimensionClassName = 
+    currentDimension === "doodle" 
+      ? "modeDoodle" 
+      : currentDimension === "tech" 
+      ? "modeTech" 
+      : "modeVerse";
 
   return (
-    <div className={isTechMode ? "modeTech" : "modeDoodle"} style={{ position: "relative", width: "100%", overflowX: "hidden" }}>
-      {/* Dynamic Scan line sweeps during compilation transformation */}
-      {triggerScan && <div className="scanBeam" />}
-
-      {/* Blueprint compilation HUD overlay (Doodle mode only) */}
-      {!isTechMode && (
-        <div className="compilerHud">
-          <div className="compilerHeader">
-            <span>BLUEPRINT COMPILER v2.4</span>
-            <span className="blink">COMPILING CORE...</span>
-          </div>
-          <div className="compilerProgressBarTrack">
-            <div className="compilerProgressBar" style={{ width: `${progress}%` }} />
-          </div>
-          <div className="compilerFooter">
-            <span>COMPILING: {progress}%</span>
-            <span>ETA: {((100 - progress) / 10).toFixed(1)}s</span>
+    <div 
+      className={`${dimensionClassName} ${isGlitching ? "riftShakingViewport" : ""}`} 
+      style={{ position: "relative", width: "100%", overflowX: "hidden" }}
+    >
+      {/* Fullscreen Dimensional Rift Glitch Overlay during shifts */}
+      {showOverlay && (
+        <div className="dimensionRiftOverlay">
+          <div className="riftStarburst" />
+          <div className="riftScanlines" />
+          <div className="riftGlitchContent">
+            <h2 className="riftAlertTitle">DIMENSION SHIFT</h2>
+            <div className="riftAlertCode">
+              {currentDimension === "doodle"
+                ? "DRAFT_SECTOR // COLLAPSED // BOOT_CORE_CYBER"
+                : currentDimension === "tech"
+                ? "CYBER_CORE // FAULTED // SYNC_SPIDER_VERSE"
+                : "VERSE_SPLIT // CLOSED // REBOOT_BLUEPRINT"}
+            </div>
           </div>
         </div>
       )}
 
+      {/* Multiverse Micro-Anomalies Overlay */}
+      <DimensionalAnomalies currentDimension={currentDimension} />
+
       {/* Premium Glass Sticky Navigation Header */}
-      <Header isTechMode={isTechMode} onToggle={handleToggle} />
+      <Header currentDimension={currentDimension} onToggle={handleManualOverride} />
 
       {/* Main Agency Sections */}
       <main style={{ flex: 1, width: "100%" }}>
         {/* WebGL Hero Panel with deep multi-layer depth */}
-        <Hero isTechMode={isTechMode} />
+        <Hero currentDimension={currentDimension} isGlitching={isGlitching} />
 
         {/* Bento Services Grid with Interactive 3D Canvas */}
-        <Services isTechMode={isTechMode} />
+        <Services currentDimension={currentDimension} />
 
         {/* High-converting Enterprise CTA Intake Console */}
-        <Contact isTechMode={isTechMode} />
+        <Contact currentDimension={currentDimension} />
       </main>
 
       {/* Real-time Telemetry Terminal Footer */}
-      <Footer isTechMode={isTechMode} />
+      <Footer currentDimension={currentDimension} />
     </div>
   );
 }

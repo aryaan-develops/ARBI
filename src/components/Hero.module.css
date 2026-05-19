@@ -40,7 +40,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 1.75rem;
-  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .badge {
@@ -74,14 +73,35 @@
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--text-primary);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  filter: blur(4px);
+  animation: wordEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--word-index) * 0.15s + 0.15s);
+  transform-origin: bottom center;
+}
+
+@keyframes wordEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
 }
 
 .headlineGradient {
-  background: linear-gradient(135deg, var(--color-cyan) 30%, var(--color-violet) 100%);
+  background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-violet) 50%, var(--color-cyan) 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   display: block;
+  animation: flowGradient 5s linear infinite;
 }
 
 .subheadline {
@@ -90,6 +110,10 @@
   max-width: 580px;
   font-weight: 300;
   line-height: 1.7;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: genericEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.95s;
 }
 
 .buttonGroup {
@@ -97,6 +121,10 @@
   gap: 1.25rem;
   margin-top: 1rem;
   width: 100%;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: genericEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 1.15s;
 }
 
 /* Cybernetic Status Terminals */
@@ -108,6 +136,10 @@
   padding-top: 2rem;
   width: 100%;
   max-width: 600px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: genericEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 1.35s;
 }
 
 .statusItem {
@@ -129,6 +161,13 @@
   font-family: monospace;
   color: var(--color-cyan);
   font-weight: 600;
+}
+
+@keyframes genericEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Animations */
@@ -214,6 +253,10 @@
   animation: none !important;
 }
 
+:global(.modeDoodle) .headline {
+  animation: doodleTextWiggle 0.4s steps(2) infinite !important;
+}
+
 :global(.modeDoodle) .statusItem {
   border: 1.5px dashed #a1a1aa !important;
   padding: 0.65rem;
@@ -223,3 +266,118 @@
 :global(.modeDoodle) .statusValue {
   color: #18181b !important;
 }
+
+/* --- SPIDER-VERSE SCOPED OVERRIDES --- */
+:global(.modeVerse) .gridOverlay {
+  background-image: 
+    linear-gradient(rgba(34, 211, 238, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.02) 1px, transparent 1px) !important;
+  background-size: 30px 30px !important;
+}
+
+:global(.modeVerse) .badge {
+  background: #facc15 !important;
+  border: 3px solid #000000 !important;
+  color: #000000 !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0px #000000 !important;
+  font-weight: 900 !important;
+}
+
+:global(.modeVerse) .badgeDot {
+  background-color: #ec4899 !important;
+  box-shadow: 0 0 8px #ec4899 !important;
+}
+
+:global(.modeVerse) .headline {
+  animation: verseTextSplit 0.25s infinite !important;
+}
+
+:global(.modeVerse) .headlineGradient {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #22d3ee !important;
+  color: #22d3ee !important;
+  display: inline-block;
+  -webkit-text-stroke: 1.5px #000000 !important;
+  text-shadow: 
+    3px 3px 0px #ec4899,
+    -3px -3px 0px #22d3ee,
+    5px 5px 0px #000000 !important;
+  animation: verseTextSplit 0.25s infinite !important;
+}
+
+:global(.modeVerse) .statusReadouts {
+  border-top: 3px solid #000000 !important;
+}
+
+:global(.modeVerse) .statusItem {
+  background: #1e1b4b !important;
+  border: 3px solid #000000 !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 6px !important;
+  box-shadow: 5px 5px 0px #000000 !important;
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease;
+}
+
+:global(.modeVerse) .statusItem:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+:global(.modeVerse) .statusItem:hover {
+  transform: scale(1.05) rotate(0deg);
+}
+
+:global(.modeVerse) .statusValue {
+  color: #facc15 !important;
+  font-weight: 900 !important;
+}
+
+:global(.modeVerse) .statusLabel {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Keyframe Typography Animations */
+@keyframes flowGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes doodleTextWiggle {
+  0%, 100% { transform: translate(0, 0) skew(0deg); }
+  20% { transform: translate(-0.8px, 0.6px) skew(-0.2deg); }
+  40% { transform: translate(0.8px, -0.6px) skew(0.2deg); }
+  60% { transform: translate(-0.4px, -0.8px) skew(0.1deg); }
+  80% { transform: translate(0.6px, 0.4px) skew(-0.1deg); }
+}
+
+@keyframes verseTextSplit {
+  0%, 100% {
+    text-shadow: 
+      3px 3px 0px #ec4899,
+      -3px -3px 0px #22d3ee,
+      5px 5px 0px #000000 !important;
+  }
+  25% {
+    text-shadow: 
+      4px 1.5px 0px #ec4899,
+      -2px -3.5px 0px #22d3ee,
+      5px 5px 0px #000000 !important;
+  }
+  50% {
+    text-shadow: 
+      1.5px 3.5px 0px #ec4899,
+      -3.5px -1.5px 0px #22d3ee,
+      6px 4px 0px #000000 !important;
+  }
+  75% {
+    text-shadow: 
+      3px 2px 0px #ec4899,
+      -2px -2px 0px #22d3ee,
+      4px 6px 0px #000000 !important;
+  }
+}
+

@@ -4,18 +4,24 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 interface HeroCanvas3DProps {
-  isTechMode: boolean;
+  currentDimension: "doodle" | "tech" | "verse";
+  isGlitching: boolean;
 }
 
-export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
+export default function HeroCanvas3D({ currentDimension, isGlitching }: HeroCanvas3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const isTechRef = useRef(isTechMode);
+  const currentDimensionRef = useRef(currentDimension);
+  const isGlitchingRef = useRef(isGlitching);
 
-  // Keep Ref updated with props changes for the mount-bound animate loop
+  // Keep Refs updated with props changes for the mount-bound animate loop
   useEffect(() => {
-    isTechRef.current = isTechMode;
-  }, [isTechMode]);
+    currentDimensionRef.current = currentDimension;
+  }, [currentDimension]);
+
+  useEffect(() => {
+    isGlitchingRef.current = isGlitching;
+  }, [isGlitching]);
 
   useEffect(() => {
     if (!canvasRef.current || !containerRef.current) return;
@@ -41,28 +47,23 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    // --- CYBERPUNK NEON LIGHTS ---
-    // Grayscale ambient in Doodle mode, deep obsidian ambient in Tech mode
-    const ambientLight = new THREE.AmbientLight(0xffffff, isTechMode ? 0.05 : 1.2);
+    // --- DYNAMIC MULTIVERSE LIGHTS ---
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
     scene.add(ambientLight);
 
-    // Intense Cyan Spot reflecting off chrome
-    const cyanLight = new THREE.PointLight(0x38bdf8, isTechMode ? 25 : 0, 20);
+    const cyanLight = new THREE.PointLight(0x38bdf8, 0, 20);
     cyanLight.position.set(-5, 4, 3);
     scene.add(cyanLight);
 
-    // Intense Violet/Indigo Light from bottom right
-    const violetLight = new THREE.PointLight(0x7c3aed, isTechMode ? 30 : 0, 20);
+    const violetLight = new THREE.PointLight(0x7c3aed, 0, 20);
     violetLight.position.set(5, -4, 4);
     scene.add(violetLight);
 
-    // Dynamic White highlight light for gloss look
-    const whiteHighlight = new THREE.DirectionalLight(0xffffff, isTechMode ? 1.5 : 0.1);
+    const whiteHighlight = new THREE.DirectionalLight(0xffffff, 0.15);
     whiteHighlight.position.set(0, 6, 2);
     scene.add(whiteHighlight);
 
-    // DYNAMIC CURSOR-TRACKING SPOTLIGHT (Elite Specular highlight)
-    const cursorLight = new THREE.PointLight(0x00f0ff, isTechMode ? 45 : 0, 12);
+    const cursorLight = new THREE.PointLight(0x00f0ff, 0, 12);
     cursorLight.position.set(0, 0, 2);
     scene.add(cursorLight);
 
@@ -75,7 +76,7 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
       const gridHelper = new THREE.GridHelper(16, 16, 0x38bdf8, 0x38bdf8);
       const gridMaterial = gridHelper.material as THREE.LineBasicMaterial;
       gridMaterial.transparent = true;
-      gridMaterial.opacity = isTechMode ? 0.08 : 0.0;
+      gridMaterial.opacity = 0.0;
       
       gridHelper.position.y = -4 + i * 5;
       gridHelper.position.z = -1;
@@ -103,10 +104,10 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
     const rings: ChromeRing[] = [];
 
     const chromeMaterial = new THREE.MeshStandardMaterial({
-      color: isTechMode ? 0x050507 : 0x18181b,
-      metalness: isTechMode ? 0.95 : 0.0,
-      roughness: isTechMode ? 0.15 : 0.9,
-      wireframe: !isTechMode,
+      color: 0x18181b,
+      metalness: 0.0,
+      roughness: 0.9,
+      wireframe: true,
     });
 
     const ringData = [
@@ -182,7 +183,7 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
     nodeGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
     const nodeMaterial = new THREE.PointsMaterial({
-      color: isTechMode ? 0x38bdf8 : 0x18181b,
+      color: 0x18181b,
       size: 0.07,
       transparent: true,
       opacity: 0.85,
@@ -199,9 +200,9 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
     lineGeometry.setAttribute("position", new THREE.BufferAttribute(linePositions, 3));
     
     const lineMaterial = new THREE.LineBasicMaterial({
-      color: isTechMode ? 0x4f46e5 : 0xa1a1aa,
+      color: 0xa1a1aa,
       transparent: true,
-      opacity: isTechMode ? 0.16 : 0.12,
+      opacity: 0.12,
       depthWrite: false,
     });
 
@@ -229,58 +230,132 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
 
     // --- RENDER LOOP ---
     const clock = new THREE.Clock();
-    let transitionFactor = isTechRef.current ? 1.0 : 0.0;
+
+    // Pre-allocated colors to avoid Garbage Collection (GC) overhead inside the 60FPS render loop
+    const colorDoodleAmbient = new THREE.Color(0xffffff);
+    const colorTechAmbient = new THREE.Color(0xffffff);
+    const colorVerseAmbient = new THREE.Color(0xec4899);
+
+    const colorDoodleCyan = new THREE.Color(0x000000);
+    const colorTechCyan = new THREE.Color(0x38bdf8);
+    const colorVerseCyan = new THREE.Color(0xec4899);
+
+    const colorDoodleViolet = new THREE.Color(0x000000);
+    const colorTechViolet = new THREE.Color(0x7c3aed);
+    const colorVerseViolet = new THREE.Color(0xfacc15);
+
+    const colorDoodleWhite = new THREE.Color(0xffffff);
+    const colorTechWhite = new THREE.Color(0xffffff);
+    const colorVerseWhite = new THREE.Color(0x22d3ee);
+
+    const colorDoodleCursor = new THREE.Color(0x000000);
+    const colorTechCursor = new THREE.Color(0x00f0ff);
+    const colorVerseCursor = new THREE.Color(0xffff00);
+
+    const colorDoodleRing = new THREE.Color(0x18181b);
+    const colorTechRing = new THREE.Color(0x050507);
+    const colorVerseRing = new THREE.Color(0x1e1b4b);
+
+    const colorDoodleNode = new THREE.Color(0x18181b);
+    const colorTechNode = new THREE.Color(0x38bdf8);
+    const colorVerseNode = new THREE.Color(0xfacc15);
+
+    const colorDoodleLine = new THREE.Color(0xa1a1aa);
+    const colorTechLine = new THREE.Color(0x4f46e5);
+    const colorVerseLine = new THREE.Color(0xec4899);
+
+    const colorDoodleGrid = new THREE.Color(0x18181b);
+    const colorTechGrid = new THREE.Color(0x38bdf8);
+    const colorVerseGrid = new THREE.Color(0x22d3ee);
+
+    // Reusable Color helper target to prevent allocations
+    const mixTargetColor = new THREE.Color();
+
+    const mixColors = (
+      c1: THREE.Color, w1: number,
+      c2: THREE.Color, w2: number,
+      c3: THREE.Color, w3: number,
+      target: THREE.Color
+    ) => {
+      target.r = c1.r * w1 + c2.r * w2 + c3.r * w3;
+      target.g = c1.g * w1 + c2.g * w2 + c3.g * w3;
+      target.b = c1.b * w1 + c2.b * w2 + c3.b * w3;
+      return target;
+    };
+
+    // 3-Way Dimensional transition state LERPs
+    let doodleFactor = currentDimensionRef.current === "doodle" ? 1.0 : 0.0;
+    let techFactor = currentDimensionRef.current === "tech" ? 1.0 : 0.0;
+    let verseFactor = currentDimensionRef.current === "verse" ? 1.0 : 0.0;
 
     const animate = () => {
       requestAnimationFrame(animate);
 
       const elapsedTime = clock.getElapsedTime();
 
-      // --- SMOOTH THEME MORPHING LERP ---
-      const targetVal = isTechRef.current ? 1.0 : 0.0;
-      transitionFactor += (targetVal - transitionFactor) * 0.055; // Smooth 5.5% frame step
+      // --- SMOOTH 3-WAY DIMENSIONAL SHIFT ---
+      const activeDim = currentDimensionRef.current;
+      const targetDoodle = activeDim === "doodle" ? 1.0 : 0.0;
+      const targetTech = activeDim === "tech" ? 1.0 : 0.0;
+      const targetVerse = activeDim === "verse" ? 1.0 : 0.0;
 
-      // 1. Lerp Lighting parameters
-      ambientLight.intensity = THREE.MathUtils.lerp(1.2, 0.05, transitionFactor);
-      cyanLight.intensity = THREE.MathUtils.lerp(0.0, 25.0, transitionFactor);
-      violetLight.intensity = THREE.MathUtils.lerp(0.0, 30.0, transitionFactor);
-      whiteHighlight.intensity = THREE.MathUtils.lerp(0.15, 1.5, transitionFactor);
-      cursorLight.intensity = THREE.MathUtils.lerp(0.0, 45.0, transitionFactor);
+      // Quick 8.5% smooth step interpolation
+      doodleFactor += (targetDoodle - doodleFactor) * 0.085;
+      techFactor += (targetTech - techFactor) * 0.085;
+      verseFactor += (targetVerse - verseFactor) * 0.085;
 
-      // 2. Lerp floating rings standard mesh material (solidifying from wireframe outline)
-      chromeMaterial.wireframe = transitionFactor < 0.45;
-      chromeMaterial.metalness = THREE.MathUtils.lerp(0.0, 0.95, transitionFactor);
-      chromeMaterial.roughness = THREE.MathUtils.lerp(0.9, 0.15, transitionFactor);
-      chromeMaterial.color.lerpColors(
-        new THREE.Color(0x18181b),
-        new THREE.Color(0x050507),
-        transitionFactor
-      );
+      // 1. Interpolate Multiverse Lighting
+      // Ambient Light
+      ambientLight.intensity = 1.2 * doodleFactor + 0.05 * techFactor + 0.4 * verseFactor;
+      mixColors(colorDoodleAmbient, doodleFactor, colorTechAmbient, techFactor, colorVerseAmbient, verseFactor, mixTargetColor);
+      ambientLight.color.copy(mixTargetColor);
 
-      // 3. Lerp particle node point colors
-      nodeMaterial.color.lerpColors(
-        new THREE.Color(0x18181b),
-        new THREE.Color(0x38bdf8),
-        transitionFactor
-      );
+      // Cyan / Magenta Light
+      cyanLight.intensity = 0.0 * doodleFactor + 25.0 * techFactor + 40.0 * verseFactor;
+      mixColors(colorDoodleCyan, doodleFactor, colorTechCyan, techFactor, colorVerseCyan, verseFactor, mixTargetColor);
+      cyanLight.color.copy(mixTargetColor);
 
-      // 4. Lerp connection lines color and opacity
-      lineMaterial.color.lerpColors(
-        new THREE.Color(0xa1a1aa),
-        new THREE.Color(0x4f46e5),
-        transitionFactor
-      );
-      lineMaterial.opacity = THREE.MathUtils.lerp(0.12, 0.16, transitionFactor);
+      // Violet / Comic Yellow Light
+      violetLight.intensity = 0.0 * doodleFactor + 30.0 * techFactor + 45.0 * verseFactor;
+      mixColors(colorDoodleViolet, doodleFactor, colorTechViolet, techFactor, colorVerseViolet, verseFactor, mixTargetColor);
+      violetLight.color.copy(mixTargetColor);
 
-      // 5. Lerp 3D grid line opacities (invisible in Doodle blueprint mode, fading into glowing Tech mode)
+      // White / Electric Cyan directional light
+      whiteHighlight.intensity = 0.15 * doodleFactor + 1.5 * techFactor + 2.0 * verseFactor;
+      mixColors(colorDoodleWhite, doodleFactor, colorTechWhite, techFactor, colorVerseWhite, verseFactor, mixTargetColor);
+      whiteHighlight.color.copy(mixTargetColor);
+
+      // Cursor spotlight
+      cursorLight.intensity = 0.0 * doodleFactor + 45.0 * techFactor + 60.0 * verseFactor;
+      mixColors(colorDoodleCursor, doodleFactor, colorTechCursor, techFactor, colorVerseCursor, verseFactor, mixTargetColor);
+      cursorLight.color.copy(mixTargetColor);
+
+      // 2. Interpolate floating rings material properties (solidifying/metallic in Tech/Verse, wireframe in Doodle)
+      chromeMaterial.wireframe = doodleFactor > 0.45;
+      chromeMaterial.metalness = 0.0 * doodleFactor + 0.95 * techFactor + 0.85 * verseFactor;
+      chromeMaterial.roughness = 0.9 * doodleFactor + 0.15 * techFactor + 0.05 * verseFactor;
+      
+      mixColors(colorDoodleRing, doodleFactor, colorTechRing, techFactor, colorVerseRing, verseFactor, mixTargetColor);
+      chromeMaterial.color.copy(mixTargetColor);
+
+      // 3. Interpolate particle nodes color and size
+      mixColors(colorDoodleNode, doodleFactor, colorTechNode, techFactor, colorVerseNode, verseFactor, mixTargetColor);
+      nodeMaterial.color.copy(mixTargetColor);
+
+      nodeMaterial.size = 0.07 * doodleFactor + 0.07 * techFactor + 0.11 * verseFactor; // Slightly larger comic nodes
+
+      // 4. Interpolate connection lines color and opacity
+      mixColors(colorDoodleLine, doodleFactor, colorTechLine, techFactor, colorVerseLine, verseFactor, mixTargetColor);
+      lineMaterial.color.copy(mixTargetColor);
+      lineMaterial.opacity = 0.12 * doodleFactor + 0.16 * techFactor + 0.35 * verseFactor; // Thicker visual structure in Verse mode
+
+      // 5. Interpolate 3D grid line opacities and colors
       grids.forEach((grid) => {
         const mat = grid.material as THREE.LineBasicMaterial;
-        mat.opacity = THREE.MathUtils.lerp(0.0, 0.08, transitionFactor);
-        mat.color.lerpColors(
-          new THREE.Color(0x18181b),
-          new THREE.Color(0x38bdf8),
-          transitionFactor
-        );
+        mat.opacity = 0.0 * doodleFactor + 0.08 * techFactor + 0.15 * verseFactor;
+        
+        mixColors(colorDoodleGrid, doodleFactor, colorTechGrid, techFactor, colorVerseGrid, verseFactor, mixTargetColor);
+        mat.color.copy(mixTargetColor);
       });
 
       // Cinematic Auto Sway for Mobile & Touch Screen devices
@@ -293,9 +368,21 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
       mouseX += (targetMouseX - mouseX) * 0.06;
       mouseY += (targetMouseY - mouseY) * 0.06;
 
-      // Parallax camera tilt
-      camera.position.x = mouseX * 1.8;
-      camera.position.y = mouseY * 1.8;
+      // Parallax camera tilt with high-energy glitch vibration
+      let camX = mouseX * 1.8;
+      let camY = mouseY * 1.8;
+      let camZ = 7.5;
+
+      if (isGlitchingRef.current) {
+        camX += (Math.random() - 0.5) * 0.5;
+        camY += (Math.random() - 0.5) * 0.5;
+        camZ += (Math.random() - 0.5) * 0.3;
+        camera.rotation.z = (Math.random() - 0.5) * 0.08;
+      } else {
+        camera.rotation.z = 0;
+      }
+
+      camera.position.set(camX, camY, camZ);
       camera.lookAt(0, 0, 0);
 
       // Light sways slightly based on mouse
@@ -307,7 +394,7 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
       cursorLight.position.y = mouseY * 4.5;
       cursorLight.position.z = 2.0;
 
-      // Update Chrome Rings with Multi-layer Parallax
+      // Update Chrome Rings with Multi-layer Parallax & Transition Glitch Jitter
       rings.forEach((ring) => {
         const mesh = ring.mesh;
         
@@ -317,13 +404,26 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
         // Parallax depth projection (Closer elements translate further, background translates less)
         const parallaxFactor = (mesh.position.z + 4.5) * 0.15;
         
-        mesh.position.x = ring.initialX + mouseX * parallaxFactor;
-        mesh.position.y = ring.driftY + mouseY * parallaxFactor + Math.sin(elapsedTime * 0.5 + ring.timeOffset) * 0.04;
-        
-        // Rotating in space
-        mesh.rotation.x += ring.rotX;
-        mesh.rotation.y += ring.rotY;
-        mesh.rotation.z += ring.rotZ;
+        let targetX = ring.initialX + mouseX * parallaxFactor;
+        let targetY = ring.driftY + mouseY * parallaxFactor + Math.sin(elapsedTime * 0.5 + ring.timeOffset) * 0.04;
+        let targetZ = mesh.position.z;
+
+        // Apply physical dissolution and vertex noise displacement if glitching
+        if (isGlitchingRef.current) {
+          targetX += (Math.random() - 0.5) * 0.5;
+          targetY += (Math.random() - 0.5) * 0.5;
+          targetZ += (Math.random() - 0.5) * 0.4;
+          mesh.scale.setScalar(1.0 + (Math.random() - 0.5) * 0.35);
+          mesh.rotation.x += (Math.random() - 0.5) * 0.25;
+          mesh.rotation.y += (Math.random() - 0.5) * 0.25;
+        } else {
+          mesh.scale.setScalar(1.0);
+          mesh.rotation.x += ring.rotX;
+          mesh.rotation.y += ring.rotY;
+          mesh.rotation.z += ring.rotZ;
+        }
+
+        mesh.position.set(targetX, targetY, targetZ);
 
         // Reset if drifted past ceiling
         if (ring.driftY > 4.5) {
@@ -342,7 +442,7 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
         }
       });
 
-      // Update Node Particles
+      // Update Node Particles with chromatic noise splits during glitch transitions
       const pPositions = nodeGeometry.attributes.position.array as Float32Array;
       let lineIndex = 0;
       const linePosArray = lineGeometry.attributes.position.array as Float32Array;
@@ -356,9 +456,9 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
         data.pos.x += Math.sin(elapsedTime + data.swayOffset) * 0.005;
         data.pos.z += Math.cos(elapsedTime * 0.8 + data.swayOffset) * 0.003;
 
-        // Mouse repulsion physics (enabled in Tech mode mostly)
+        // Mouse repulsion physics (enabled in Tech and Verse modes)
         const distToMouse = data.pos.distanceTo(mouse3D);
-        if (distToMouse < 2.0 && isTechRef.current) {
+        if (distToMouse < 2.0 && currentDimensionRef.current !== "doodle") {
           const pushDir = new THREE.Vector3().subVectors(data.pos, mouse3D).normalize();
           const pushForce = (2.0 - distToMouse) * 0.055;
           data.pos.addScaledVector(pushDir, pushForce);
@@ -369,9 +469,20 @@ export default function HeroCanvas3D({ isTechMode }: HeroCanvas3DProps) {
           data.pos.x = (Math.random() - 0.5) * 8;
         }
 
-        pPositions[i * 3] = data.pos.x;
-        pPositions[i * 3 + 1] = data.pos.y;
-        pPositions[i * 3 + 2] = data.pos.z;
+        // Apply noise displacement jitter during shifts
+        let px = data.pos.x;
+        let py = data.pos.y;
+        let pz = data.pos.z;
+
+        if (isGlitchingRef.current) {
+          px += (Math.random() - 0.5) * 0.55;
+          py += (Math.random() - 0.5) * 0.55;
+          pz += (Math.random() - 0.5) * 0.35;
+        }
+
+        pPositions[i * 3] = px;
+        pPositions[i * 3 + 1] = py;
+        pPositions[i * 3 + 2] = pz;
       }
       nodeGeometry.attributes.position.needsUpdate = true;
 

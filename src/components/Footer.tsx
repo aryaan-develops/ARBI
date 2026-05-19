@@ -5,10 +5,10 @@ import styles from "./Footer.module.css";
 import { Cpu, Terminal, ShieldAlert } from "lucide-react";
 
 interface FooterProps {
-  isTechMode: boolean;
+  currentDimension: "doodle" | "tech" | "verse";
 }
 
-export default function Footer({ isTechMode }: FooterProps) {
+export default function Footer({ currentDimension }: FooterProps) {
   const [logs, setLogs] = useState<string[]>([
     "SYS_INIT // BOOTSTRAPPING CODES...",
     "SECURE DIRECTORY STACK SYNCED TO 'd:/ARBI'",
@@ -45,6 +45,8 @@ export default function Footer({ isTechMode }: FooterProps) {
     return () => clearInterval(interval);
   }, []);
 
+  const isTechMode = currentDimension === "tech";
+
   return (
     <footer className={styles.footer}>
       <div className="container">
@@ -55,8 +57,16 @@ export default function Footer({ isTechMode }: FooterProps) {
               <Cpu
                 size={22}
                 style={{
-                  color: isTechMode ? "var(--color-cyan)" : "#18181b",
-                  filter: isTechMode ? "drop-shadow(0 0 5px var(--color-cyan))" : "none",
+                  color: currentDimension === "tech"
+                    ? "var(--color-cyan)"
+                    : currentDimension === "verse"
+                    ? "#facc15"
+                    : "#18181b",
+                  filter: currentDimension === "tech"
+                    ? "drop-shadow(0 0 5px var(--color-cyan))"
+                    : currentDimension === "verse"
+                    ? "drop-shadow(0 0 5px #facc15)"
+                    : "none",
                   transition: "color 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1)"
                 }}
               />

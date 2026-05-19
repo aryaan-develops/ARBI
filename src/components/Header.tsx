@@ -6,13 +6,16 @@ import styles from "./Header.module.css";
 import { Menu, X, Cpu } from "lucide-react";
 
 interface HeaderProps {
-  isTechMode: boolean;
+  currentDimension: "doodle" | "tech" | "verse";
   onToggle: () => void;
 }
 
-export default function Header({ isTechMode, onToggle }: HeaderProps) {
+export default function Header({ currentDimension, onToggle }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const isTech = currentDimension === "tech";
+  const isVerse = currentDimension === "verse";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,8 +50,16 @@ export default function Header({ isTechMode, onToggle }: HeaderProps) {
             height={34}
             style={{
               borderRadius: "6px",
-              border: isTechMode ? "1px solid rgba(56, 189, 248, 0.35)" : "2px solid #18181b",
-              boxShadow: isTechMode ? "0 0 10px rgba(56, 189, 248, 0.25)" : "none",
+              border: isTech 
+                ? "1px solid rgba(56, 189, 248, 0.35)" 
+                : isVerse
+                ? "2.5px solid #000000"
+                : "2px solid #18181b",
+              boxShadow: isTech 
+                ? "0 0 10px rgba(56, 189, 248, 0.25)" 
+                : isVerse
+                ? "3px 3px 0px #000"
+                : "none",
               objectFit: "cover",
               transition: "all 0.5s ease"
             }}
@@ -84,19 +95,21 @@ export default function Header({ isTechMode, onToggle }: HeaderProps) {
 
         {/* Integration of Desktop Metamorphosis Switch & CTA */}
         <div className={styles.ctaWrapper}>
-          {/* Tech/Doodle Toggle Switch */}
-          <div className={styles.toggleWrapper}>
-            <span className={styles.toggleLabel}>DRAFT</span>
-            <button
-              className={`${styles.toggleSwitch} ${isTechMode ? styles.toggleSwitchActive : ""}`}
-              onClick={onToggle}
-              aria-label="Toggle Metamorphosis Engine"
-              type="button"
-            >
-              <span className={styles.toggleSwitchKnob} />
-            </button>
-            <span className={isTechMode ? styles.toggleLabelTechActive : styles.toggleLabelTech}>QUANTUM</span>
-          </div>
+          {/* Dimension Cycling Override Button */}
+          <button
+            className={styles.dimensionButton}
+            onClick={onToggle}
+            aria-label="Toggle Multiverse Dimension"
+            type="button"
+          >
+            <span className={styles.dimensionButtonText}>
+              {currentDimension === "doodle"
+                ? "DIMENSION // BLUEPRINT"
+                : currentDimension === "tech"
+                ? "DIMENSION // QUANTUM"
+                : "DIMENSION // SPIDER-VERSE"}
+            </span>
+          </button>
 
           <a href="#contact" className="btn btn-secondary">
             Deploy Vision
@@ -129,19 +142,24 @@ export default function Header({ isTechMode, onToggle }: HeaderProps) {
 
           {/* Mobile Metamorphosis Switch */}
           <div className={styles.mobileToggleWrapper}>
-            <span className={styles.toggleLabel}>DRAFT MODE</span>
             <button
-              className={`${styles.toggleSwitch} ${isTechMode ? styles.toggleSwitchActive : ""}`}
+              className={styles.dimensionButton}
               onClick={() => {
                 onToggle();
                 closeMenu();
               }}
-              aria-label="Toggle Metamorphosis Engine"
+              aria-label="Toggle Multiverse Dimension"
               type="button"
+              style={{ width: "100%", textAlign: "center" }}
             >
-              <span className={styles.toggleSwitchKnob} />
+              <span className={styles.dimensionButtonText}>
+                {currentDimension === "doodle"
+                  ? "CYCLE: BLUEPRINT -> TECH"
+                  : currentDimension === "tech"
+                  ? "CYCLE: TECH -> SPIDER-VERSE"
+                  : "CYCLE: SPIDER-VERSE -> BLUEPRINT"}
+              </span>
             </button>
-            <span className={isTechMode ? styles.toggleLabelTechActive : styles.toggleLabelTech}>QUANTUM CORE</span>
           </div>
 
           <a

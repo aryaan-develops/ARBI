@@ -5,10 +5,10 @@ import styles from "./Services.module.css";
 import { Database, Globe, Cpu } from "lucide-react";
 
 interface ServicesProps {
-  isTechMode: boolean;
+  currentDimension: "doodle" | "tech" | "verse";
 }
 
-export default function Services({ isTechMode }: ServicesProps) {
+export default function Services({ currentDimension }: ServicesProps) {
   const [activePoint, setActivePoint] = useState<{ x: number; y: number; val: number } | null>(null);
   const [dataPoints, setDataPoints] = useState([
     { x: 30, y: 140, val: 24.5 },
@@ -19,11 +19,13 @@ export default function Services({ isTechMode }: ServicesProps) {
     { x: 330, y: 30, val: 98.7 },
   ]);
 
-  const isTechRef = useRef(isTechMode);
+  const currentDimensionRef = useRef(currentDimension);
 
   useEffect(() => {
-    isTechRef.current = isTechMode;
-  }, [isTechMode]);
+    currentDimensionRef.current = currentDimension;
+  }, [currentDimension]);
+
+  const isTechMode = currentDimension === "tech";
 
   // SVG Chart undulating values
   useEffect(() => {
@@ -142,14 +144,23 @@ export default function Services({ isTechMode }: ServicesProps) {
       return [x * cos + z * sin, y, -x * sin + z * cos];
     };
 
-    let transitionFactor = isTechRef.current ? 1.0 : 0.0;
+    // 3-Way Dimensional transition state LERPs
+    let doodleFactor = currentDimensionRef.current === "doodle" ? 1.0 : 0.0;
+    let techFactor = currentDimensionRef.current === "tech" ? 1.0 : 0.0;
+    let verseFactor = currentDimensionRef.current === "verse" ? 1.0 : 0.0;
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Lerp transition factor smoothly
-      const targetVal = isTechRef.current ? 1.0 : 0.0;
-      transitionFactor += (targetVal - transitionFactor) * 0.055;
+      // Lerp transition factors smoothly
+      const activeDim = currentDimensionRef.current;
+      const targetDoodle = activeDim === "doodle" ? 1.0 : 0.0;
+      const targetTech = activeDim === "tech" ? 1.0 : 0.0;
+      const targetVerse = activeDim === "verse" ? 1.0 : 0.0;
+
+      doodleFactor += (targetDoodle - doodleFactor) * 0.055;
+      techFactor += (targetTech - techFactor) * 0.055;
+      verseFactor += (targetVerse - verseFactor) * 0.055;
 
       rotation.current.x += (targetRotation.current.x - rotation.current.x) * 0.05;
       rotation.current.y += (targetRotation.current.y - rotation.current.y) * 0.05;
@@ -159,17 +170,19 @@ export default function Services({ isTechMode }: ServicesProps) {
         targetRotation.current.y += 0.004;
       }
 
-      // 1. Draw dynamic background alignment orbits (Dotted in blueprint mode, solid faint in tech mode)
-      if (transitionFactor < 0.95) {
+      // 1. Draw dynamic background alignment orbits (Dotted in doodle, solid faint in tech, long-dashed in verse)
+      if (verseFactor > 0.45) {
+        ctx.setLineDash([6, 3]);
+      } else if (doodleFactor > 0.45) {
         ctx.setLineDash([4, 4]);
       } else {
         ctx.setLineDash([]);
       }
 
-      const gridR = Math.round(24 + (56 - 24) * transitionFactor);
-      const gridG = Math.round(24 + (189 - 24) * transitionFactor);
-      const gridB = Math.round(27 + (248 - 27) * transitionFactor);
-      const gridA = 0.16 + (0.02 - 0.16) * transitionFactor;
+      const gridR = Math.round(24 * doodleFactor + 56 * techFactor + 250 * verseFactor);
+      const gridG = Math.round(24 * doodleFactor + 189 * techFactor + 204 * verseFactor);
+      const gridB = Math.round(27 * doodleFactor + 248 * techFactor + 21 * verseFactor);
+      const gridA = 0.16 * doodleFactor + 0.02 * techFactor + 0.12 * verseFactor;
       ctx.strokeStyle = `rgba(${gridR}, ${gridG}, ${gridB}, ${gridA})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -192,18 +205,40 @@ export default function Services({ isTechMode }: ServicesProps) {
         return project(rx, ry, rz);
       });
 
-      // 3. Draw outer Octahedron edges (Glowing Cyan in Tech, Dark Ink in Doodle)
-      const octR = Math.round(24 + (56 - 24) * transitionFactor);
-      const octG = Math.round(24 + (189 - 24) * transitionFactor);
-      const octB = Math.round(27 + (248 - 27) * transitionFactor);
-      const octA = 0.65 + (0.85 - 0.65) * transitionFactor;
+      // 3. Draw outer Octahedron edges (Chromatic-aberration split in Verse, Glowing Cyan in Tech, Dark Ink in Doodle)
+      if (verseFactor > 0.05) {
+        // Cyan Offset
+        ctx.strokeStyle = `rgba(34, 211, 238, ${verseFactor})`;
+        ctx.lineWidth = 3.2 * verseFactor;
+        octaEdges.forEach(([start, end]) => {
+          ctx.beginPath();
+          ctx.moveTo(octaProjected[start].x + 2, octaProjected[start].y + 2);
+          ctx.lineTo(octaProjected[end].x + 2, octaProjected[end].y + 2);
+          ctx.stroke();
+        });
+
+        // Magenta Offset
+        ctx.strokeStyle = `rgba(236, 72, 153, ${verseFactor})`;
+        ctx.lineWidth = 3.2 * verseFactor;
+        octaEdges.forEach(([start, end]) => {
+          ctx.beginPath();
+          ctx.moveTo(octaProjected[start].x - 2, octaProjected[start].y - 2);
+          ctx.lineTo(octaProjected[end].x - 2, octaProjected[end].y - 2);
+          ctx.stroke();
+        });
+      }
+
+      const octR = Math.round(24 * doodleFactor + 56 * techFactor + 250 * verseFactor);
+      const octG = Math.round(24 * doodleFactor + 189 * techFactor + 204 * verseFactor);
+      const octB = Math.round(27 * doodleFactor + 248 * techFactor + 21 * verseFactor);
+      const octA = 0.65 * doodleFactor + 0.85 * techFactor + 0.9 * verseFactor;
       
       ctx.strokeStyle = `rgba(${octR}, ${octG}, ${octB}, ${octA})`;
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.8 * doodleFactor + 1.8 * techFactor + 2.5 * verseFactor;
       
-      if (transitionFactor > 0.05) {
+      if (techFactor > 0.05) {
         ctx.shadowColor = "rgba(56, 189, 248, 0.4)";
-        ctx.shadowBlur = 8 * transitionFactor;
+        ctx.shadowBlur = 8 * techFactor;
       }
 
       octaEdges.forEach(([start, end]) => {
@@ -214,18 +249,40 @@ export default function Services({ isTechMode }: ServicesProps) {
       });
       ctx.shadowBlur = 0;
 
-      // 4. Draw inner Cube edges (Glowing Violet in Tech, Charcoal in Doodle)
-      const cubeR = Math.round(82 + (124 - 82) * transitionFactor);
-      const cubeG = Math.round(82 + (58 - 82) * transitionFactor);
-      const cubeB = Math.round(91 + (237 - 91) * transitionFactor);
-      const cubeA = 0.65 + (0.85 - 0.65) * transitionFactor;
+      // 4. Draw inner Cube edges (Chromatic-aberration split in Verse, Glowing Violet in Tech, Charcoal in Doodle)
+      if (verseFactor > 0.05) {
+        // Cyan Offset
+        ctx.strokeStyle = `rgba(34, 211, 238, ${0.7 * verseFactor})`;
+        ctx.lineWidth = 2.0 * verseFactor;
+        cubeEdges.forEach(([start, end]) => {
+          ctx.beginPath();
+          ctx.moveTo(cubeProjected[start].x + 1.5, cubeProjected[start].y + 1.5);
+          ctx.lineTo(cubeProjected[end].x + 1.5, cubeProjected[end].y + 1.5);
+          ctx.stroke();
+        });
+
+        // Magenta Offset
+        ctx.strokeStyle = `rgba(236, 72, 153, ${0.7 * verseFactor})`;
+        ctx.lineWidth = 2.0 * verseFactor;
+        cubeEdges.forEach(([start, end]) => {
+          ctx.beginPath();
+          ctx.moveTo(cubeProjected[start].x - 1.5, cubeProjected[start].y - 1.5);
+          ctx.lineTo(cubeProjected[end].x - 1.5, cubeProjected[end].y - 1.5);
+          ctx.stroke();
+        });
+      }
+
+      const cubeR = Math.round(82 * doodleFactor + 124 * techFactor + 236 * verseFactor);
+      const cubeG = Math.round(82 * doodleFactor + 58 * techFactor + 72 * verseFactor);
+      const cubeB = Math.round(91 * doodleFactor + 237 * techFactor + 153 * verseFactor);
+      const cubeA = 0.65 * doodleFactor + 0.85 * techFactor + 0.9 * verseFactor;
 
       ctx.strokeStyle = `rgba(${cubeR}, ${cubeG}, ${cubeB}, ${cubeA})`;
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.2 * doodleFactor + 1.2 * techFactor + 1.8 * verseFactor;
 
-      if (transitionFactor > 0.05) {
+      if (techFactor > 0.05) {
         ctx.shadowColor = "rgba(124, 58, 237, 0.3)";
-        ctx.shadowBlur = 4 * transitionFactor;
+        ctx.shadowBlur = 4 * techFactor;
       }
 
       cubeEdges.forEach(([start, end]) => {
@@ -236,9 +293,17 @@ export default function Services({ isTechMode }: ServicesProps) {
       });
       ctx.shadowBlur = 0;
 
-      // 5. Draw joints (Hollow white in Doodle, Solid glowing points in Tech)
+      // 5. Draw joints (Hollow white in Doodle, Solid glowing points in Tech, Halftone comic yellow/magenta in Verse)
       octaProjected.forEach((node) => {
-        if (transitionFactor < 0.45) {
+        if (verseFactor > 0.45) {
+          ctx.fillStyle = "#facc15";
+          ctx.strokeStyle = "#000000";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 6.0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (doodleFactor > 0.45) {
           ctx.fillStyle = "#ffffff";
           ctx.strokeStyle = "#18181b";
           ctx.lineWidth = 1.5;
@@ -261,7 +326,15 @@ export default function Services({ isTechMode }: ServicesProps) {
       });
 
       cubeProjected.forEach((node) => {
-        if (transitionFactor < 0.45) {
+        if (verseFactor > 0.45) {
+          ctx.fillStyle = "#ec4899";
+          ctx.strokeStyle = "#000000";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 4.0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (doodleFactor > 0.45) {
           ctx.fillStyle = "#ffffff";
           ctx.strokeStyle = "#52525b";
           ctx.lineWidth = 1.2;
@@ -392,11 +465,17 @@ export default function Services({ isTechMode }: ServicesProps) {
                   <path
                     d={pathD}
                     fill="none"
-                    stroke="var(--color-cyan)"
-                    strokeWidth="2.5"
+                    stroke={currentDimension === "verse" ? "var(--color-indigo)" : "var(--color-cyan)"}
+                    strokeWidth={currentDimension === "verse" ? "3.5" : "2.5"}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    style={{ filter: isTechMode ? "drop-shadow(0 0 4px rgba(56, 189, 248, 0.4))" : "none" }}
+                    style={{ 
+                      filter: currentDimension === "tech" 
+                        ? "drop-shadow(0 0 4px rgba(56, 189, 248, 0.4))" 
+                        : currentDimension === "verse"
+                        ? "drop-shadow(3px 3px 0px #000)" 
+                        : "none"
+                    }}
                   />
 
                   {dataPoints.map((pt, i) => (
@@ -405,9 +484,27 @@ export default function Services({ isTechMode }: ServicesProps) {
                       cx={pt.x}
                       cy={pt.y}
                       r={activePoint && activePoint.x === pt.x ? 7 : 4}
-                      fill={isTechMode ? (activePoint && activePoint.x === pt.x ? "var(--color-violet)" : "var(--color-cyan)") : "#ffffff"}
-                      stroke={isTechMode ? "#050505" : "#18181b"}
-                      strokeWidth={isTechMode ? "2" : "3"}
+                      fill={
+                        currentDimension === "verse"
+                          ? (activePoint && activePoint.x === pt.x ? "#facc15" : "#ec4899")
+                          : currentDimension === "tech"
+                          ? (activePoint && activePoint.x === pt.x ? "var(--color-violet)" : "var(--color-cyan)")
+                          : "#ffffff"
+                      }
+                      stroke={
+                        currentDimension === "verse"
+                          ? "#000000"
+                          : currentDimension === "tech"
+                          ? "#050505"
+                          : "#18181b"
+                      }
+                      strokeWidth={
+                        currentDimension === "verse"
+                          ? "3"
+                          : currentDimension === "tech"
+                          ? "2"
+                          : "3"
+                      }
                       style={{ cursor: "pointer", transition: "all 0.25s ease" }}
                       onMouseEnter={() => setActivePoint({ x: pt.x, y: pt.y, val: pt.val })}
                       onMouseLeave={() => setActivePoint(null)}

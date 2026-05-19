@@ -5,10 +5,10 @@ import styles from "./Contact.module.css";
 import { Send, Terminal as TerminalIcon, ShieldCheck } from "lucide-react";
 
 interface ContactProps {
-  isTechMode: boolean;
+  currentDimension: "doodle" | "tech" | "verse";
 }
 
-export default function Contact({ isTechMode }: ContactProps) {
+export default function Contact({ currentDimension }: ContactProps) {
   // Input fields state
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -81,7 +81,24 @@ export default function Contact({ isTechMode }: ContactProps) {
       <div className={`container ${styles.contactContainer}`}>
         {/* Contact section title header */}
         <div className={styles.headerWrapper}>
-          <div className={styles.badge} style={{ display: "inline-flex", background: "rgba(56, 189, 248, 0.05)", border: "1px solid rgba(56, 189, 248, 0.2)", color: "var(--color-cyan)", fontFamily: "var(--font-outfit)", fontSize: "0.75rem", letterSpacing: "0.18em", padding: "0.45rem 1rem", borderRadius: "20px" }}>
+          <div 
+            className={styles.badge} 
+            style={
+              currentDimension === "doodle" || currentDimension === "verse"
+                ? { display: "inline-flex" }
+                : { 
+                    display: "inline-flex", 
+                    background: "rgba(56, 189, 248, 0.05)", 
+                    border: "1px solid rgba(56, 189, 248, 0.2)", 
+                    color: "var(--color-cyan)", 
+                    fontFamily: "var(--font-outfit)", 
+                    fontSize: "0.75rem", 
+                    letterSpacing: "0.18em", 
+                    padding: "0.45rem 1rem", 
+                    borderRadius: "20px" 
+                  }
+            }
+          >
             Quantum Core Intake Form
           </div>
           <h2 className={styles.title}>
