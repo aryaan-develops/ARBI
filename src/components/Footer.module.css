@@ -1,0 +1,265 @@
+.footer {
+  background-color: #030304;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 5rem 0 3rem 0;
+  position: relative;
+  z-index: 2;
+  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+@media (max-width: 1024px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.brandColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.logoText {
+  background: linear-gradient(135deg, #ffffff 60%, var(--color-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logoDot {
+  width: 5px;
+  height: 5px;
+  background-color: var(--color-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-cyan);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brandDesc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+/* Links Panel */
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 640px) {
+  .linksGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.linkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.groupTitle {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.linksList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--color-cyan);
+  padding-left: 4px;
+}
+
+/* Operational Telemetry Terminal Ticker */
+.telemetryPanel {
+  background: #020202;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 1.25rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+  height: 140px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.telemetryHeader {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.telemetryStream {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.telemetryLine {
+  display: flex;
+  gap: 0.5rem;
+  line-height: 1.4;
+  color: #10b981; /* Green status log */
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.telemetryErr {
+  color: var(--color-cyan);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Bottom Bar */
+.bottomBar {
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.copyright {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bottomLinks {
+  display: flex;
+  gap: 2rem;
+}
+
+.bottomLink {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: var(--transition-fast);
+}
+
+.bottomLink:hover {
+  color: var(--text-secondary);
+}
+
+/* --- DOODLE BLUEPRINT TRANSFORMATION SYSTEM OVERRIDES --- */
+:global(.modeDoodle) .footer {
+  background-color: #f5f5f7 !important;
+  border-top: 2px dashed #18181b !important;
+}
+
+:global(.modeDoodle) .logoText {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #18181b !important;
+  background-clip: initial !important;
+  color: #18181b !important;
+}
+
+:global(.modeDoodle) .logoDot {
+  background-color: #18181b !important;
+  box-shadow: none !important;
+}
+
+:global(.modeDoodle) .brandDesc {
+  color: #52525b !important;
+}
+
+:global(.modeDoodle) .telemetryPanel {
+  background: #ffffff !important;
+  border: 2px solid #18181b !important;
+  box-shadow: 4px 4px 0px #18181b !important;
+  border-radius: 4px !important;
+  color: #18181b !important;
+}
+
+:global(.modeDoodle) .telemetryHeader {
+  border-bottom: 2px solid #18181b !important;
+  color: #52525b !important;
+}
+
+:global(.modeDoodle) .telemetryLine {
+  color: #18181b !important;
+}
+
+:global(.modeDoodle) .telemetryErr {
+  color: #ea580c !important; /* Charcoal orange printout */
+}
+
+:global(.modeDoodle) .groupTitle {
+  color: #18181b !important;
+}
+
+:global(.modeDoodle) .link {
+  color: #52525b !important;
+}
+
+:global(.modeDoodle) .link:hover {
+  color: #18181b !important;
+  text-decoration: underline !important;
+  padding-left: 0px !important;
+}
+
+:global(.modeDoodle) .bottomBar {
+  border-top: 2px dashed #18181b !important;
+}
+
+:global(.modeDoodle) .copyright,
+:global(.modeDoodle) .bottomLink {
+  color: #71717a !important;
+}
+
+:global(.modeDoodle) .bottomLink:hover {
+  color: #18181b !important;
+}

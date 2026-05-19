@@ -1,0 +1,338 @@
+.contactSection {
+  position: relative;
+  padding: 8rem 0;
+  background-color: var(--bg-obsidian);
+  z-index: 2;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.contactContainer {
+  max-width: 900px;
+  margin: 0 auto;
+  z-index: 2;
+  position: relative;
+}
+
+.headerWrapper {
+  text-align: center;
+  margin-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 550px;
+  line-height: 1.6;
+}
+
+/* Glassmorphic Form Card */
+.formCard {
+  background: rgba(10, 10, 12, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 24px;
+  padding: 3.5rem;
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.6),
+    0 0 50px rgba(124, 58, 237, 0.03);
+  position: relative;
+}
+
+.formCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), var(--color-violet), transparent);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inputGroupFull {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .inputGroupFull {
+    grid-column: span 1;
+  }
+}
+
+.label {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.input, .textarea {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.25rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.input:focus, .textarea:focus {
+  border-color: var(--color-cyan);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+}
+
+.textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Service Selector Chips */
+.chipContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.chip {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.6rem 1.25rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.chip:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+.chipActive {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.08);
+}
+
+/* Transmission Success Terminal */
+.terminalSuccess {
+  margin-top: 2rem;
+  background: #020203;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--color-cyan);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.8);
+  animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.terminalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.terminalDots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.terminalDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ef4444;
+}
+
+.terminalDot:nth-child(2) { background-color: #f59e0b; }
+.terminalDot:nth-child(3) { background-color: #10b981; }
+
+.terminalTitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.terminalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  line-height: 1.5;
+}
+
+.terminalLine {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.terminalPrefix {
+  color: var(--color-violet);
+  user-select: none;
+}
+
+.terminalCursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .formCard {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* --- DOODLE SCOPED OVERRIDES --- */
+:global(.modeDoodle) .contactSection {
+  background-color: #f5f5f7 !important;
+  border-top: 2px solid #18181b !important;
+}
+
+:global(.modeDoodle) .badge {
+  background: #ffffff !important;
+  border: 2px solid #18181b !important;
+  color: #18181b !important;
+  box-shadow: none !important;
+}
+
+:global(.modeDoodle) .formCard {
+  background: #ffffff !important;
+  border: 2px solid #18181b !important;
+  box-shadow: 8px 8px 0px #18181b !important;
+  backdrop-filter: none !important;
+}
+
+:global(.modeDoodle) .formCard::before {
+  display: none !important;
+}
+
+:global(.modeDoodle) .label {
+  color: #18181b !important;
+  font-weight: bold !important;
+}
+
+:global(.modeDoodle) .input,
+:global(.modeDoodle) .textarea {
+  background: #fafafa !important;
+  border: 2px solid #18181b !important;
+  color: #18181b !important;
+  border-radius: 4px !important;
+}
+
+:global(.modeDoodle) .input::placeholder,
+:global(.modeDoodle) .textarea::placeholder {
+  color: #a1a1aa !important;
+}
+
+:global(.modeDoodle) .input:focus,
+:global(.modeDoodle) .textarea:focus {
+  background: #ffffff !important;
+  box-shadow: 3px 3px 0px #18181b !important;
+  border-color: #18181b !important;
+}
+
+:global(.modeDoodle) .chip {
+  background: #ffffff !important;
+  border: 2px solid #a1a1aa !important;
+  color: #52525b !important;
+  border-radius: 6px !important;
+}
+
+:global(.modeDoodle) .chip:hover {
+  border-color: #18181b !important;
+  color: #18181b !important;
+}
+
+:global(.modeDoodle) .chipActive {
+  background: #18181b !important;
+  border-color: #18181b !important;
+  color: #f5f5f7 !important;
+  box-shadow: none !important;
+}
+
+:global(.modeDoodle) .terminalSuccess {
+  background: #fbfbfb !important;
+  border: 2px solid #18181b !important;
+  color: #18181b !important;
+  box-shadow: 4px 4px 0px #18181b !important;
+}
+
+:global(.modeDoodle) .terminalHeader {
+  border-bottom: 2px solid #18181b !important;
+  background: #e4e4e7 !important;
+  color: #18181b !important;
+}
+
+:global(.modeDoodle) .terminalTitle {
+  color: #52525b !important;
+  font-weight: 700 !important;
+}
+
+:global(.modeDoodle) .terminalLine {
+  color: #18181b !important;
+}
+
+:global(.modeDoodle) .terminalPrefix {
+  color: #71717a !important;
+}
+
+:global(.modeDoodle) .terminalCursor {
+  background-color: #18181b !important;
+}
